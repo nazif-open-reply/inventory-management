@@ -120,6 +120,20 @@ class CreatePurchaseOrderRequest(BaseModel):
     expected_delivery_date: str
     notes: Optional[str] = None
 
+class TaskCreate(BaseModel):
+    title: str
+    priority: str = "medium"
+    dueDate: str
+
+class Task(TaskCreate):
+    id: int
+    status: str = "pending"
+
+# In-memory task store (no database). IDs start at 1000 so they never collide with
+# the client-side mock tasks (small ids), which App.vue tells apart from API tasks by id.
+tasks_db: List[Task] = []
+_next_task_id = 1000
+
 # API endpoints
 @app.get("/")
 def root():
@@ -226,6 +240,38 @@ def get_category_spending():
 def get_recent_transactions():
     """Get recent transactions"""
     return recent_transactions
+
+@app.get("/api/tasks", response_model=List[Task])
+def get_tasks():
+    """Get all tasks"""
+    return tasks_db
+
+@app.post("/api/tasks", response_model=Task, status_code=201)
+def create_task(task: TaskCreate):
+    """Create a task; newest first, matching the client's unshift() ordering"""
+    global _next_task_id
+    new_task = Task(id=_next_task_id, **task.model_dump())
+    _next_task_id += 1
+    tasks_db.insert(0, new_task)
+    return new_task
+
+@app.delete("/api/tasks/{task_id}")
+def delete_task(task_id: int):
+    """Delete a task"""
+    for i, t in enumerate(tasks_db):
+        if t.id == task_id:
+            del tasks_db[i]
+            return {"message": "Task deleted"}
+    raise HTTPException(status_code=404, detail="Task not found")
+
+@app.patch("/api/tasks/{task_id}", response_model=Task)
+def toggle_task(task_id: int):
+    """Toggle a task between pending and completed"""
+    for t in tasks_db:
+        if t.id == task_id:
+            t.status = "completed" if t.status == "pending" else "pending"
+            return t
+    raise HTTPException(status_code=404, detail="Task not found")
 
 @app.get("/api/reports/quarterly")
 def get_quarterly_reports():

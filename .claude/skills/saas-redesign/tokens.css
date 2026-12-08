@@ -1,0 +1,77 @@
+/*
+ * Design tokens for the saas-redesign skill.
+ * Import once (e.g. `import './styles/tokens.css'` in main.js) and consume via var(--token).
+ * If the target app already has a palette, replace the color values below with its
+ * existing colors instead of introducing a second set.
+ */
+:root {
+  /* Spacing: 4px base scale. Use these for every padding, margin and gap. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Neutral slate ramp */
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-500: #64748b;
+  --slate-700: #334155;
+  --slate-900: #0f172a;
+
+  /* Semantic colors */
+  --color-bg: var(--slate-50);
+  --color-surface: #ffffff;
+  --color-border: var(--slate-200);
+  --color-text: var(--slate-900);
+  --color-text-muted: var(--slate-500);
+  --color-accent: #2563eb;
+  --color-accent-soft: #dbeafe;
+  --color-success: #16a34a;
+  --color-warning: #ca8a04;
+  --color-danger: #dc2626;
+  --color-info: #2563eb;
+  /* Soft tints for badges and alert backgrounds */
+  --color-success-soft: #dcfce7;
+  --color-warning-soft: #fef9c3;
+  --color-danger-soft: #fee2e2;
+  --color-info-soft: #dbeafe;
+  /* Dark text for use on the soft tints above (meets 4.5:1) */
+  --color-success-text: #166534;
+  --color-warning-text: #854d0e;
+  --color-danger-text: #991b1b;
+  --color-info-text: #1e40af;
+  /* Hover shades for filled buttons */
+  --color-accent-hover: #1d4ed8;
+  --color-danger-hover: #b91c1c;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.14);
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --sidebar-width-collapsed: 64px;
+  --content-max-width: 1280px;
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.35);
+}

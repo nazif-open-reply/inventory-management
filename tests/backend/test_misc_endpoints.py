@@ -241,3 +241,39 @@ class TestRootEndpoint:
         assert "version" in data
         assert isinstance(data["message"], str)
         assert isinstance(data["version"], str)
+
+
+class TestTasks:
+    """Tests for the in-memory /api/tasks endpoints."""
+
+    def test_task_lifecycle(self, client):
+        assert client.get("/api/tasks").status_code == 200
+
+        created = client.post("/api/tasks", json={"title": "Check stock", "priority": "high", "dueDate": "2025-10-10"})
+        assert created.status_code == 201
+        task = created.json()
+        assert task["status"] == "pending"
+
+        toggled = client.patch(f"/api/tasks/{task['id']}")
+        assert toggled.json()["status"] == "completed"
+
+        assert client.delete(f"/api/tasks/{task['id']}").status_code == 200
+        assert client.delete(f"/api/tasks/{task['id']}").status_code == 404
+
+
+class TestTasks:
+    """Tests for the in-memory /api/tasks endpoints."""
+
+    def test_task_lifecycle(self, client):
+        assert client.get("/api/tasks").status_code == 200
+
+        created = client.post("/api/tasks", json={"title": "Check stock", "priority": "high", "dueDate": "2025-10-10"})
+        assert created.status_code == 201
+        task = created.json()
+        assert task["status"] == "pending"
+
+        toggled = client.patch(f"/api/tasks/{task['id']}")
+        assert toggled.json()["status"] == "completed"
+
+        assert client.delete(f"/api/tasks/{task['id']}").status_code == 200
+        assert client.delete(f"/api/tasks/{task['id']}").status_code == 404
